@@ -1194,6 +1194,7 @@ source = { virtual = "." }
 dependencies = [
     { name = "aiosqlite" },
     { name = "fastmcp" },
+    { name = "sqlmodel" },
     { name = "sqlmodel-nexus" },
     { name = "uvicorn" },
 ]
@@ -1202,6 +1203,7 @@ dependencies = [
 requires-dist = [
     { name = "aiosqlite", specifier = ">=0.22.1" },
     { name = "fastmcp", specifier = ">=3.2.4" },
+    { name = "sqlmodel", specifier = ">=0.0.38" },
     { name = "sqlmodel-nexus", specifier = "==1.1.0" },
     { name = "uvicorn", specifier = ">=0.46.0" },
 ]
