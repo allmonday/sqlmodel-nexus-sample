@@ -10,7 +10,12 @@ from pydantic import BaseModel
 
 from src.database import async_session, init_db
 from src.models import BaseEntity
-from sqlmodel_nexus import GraphQLHandler
+from sqlmodel_nexus import (
+    GraphQLHandler,
+    UseCaseAppConfig,
+    create_use_case_mcp_server,
+    create_use_case_voyager,
+)
 from sqlmodel_nexus.mcp import create_mcp_server
 
 
@@ -100,6 +105,38 @@ async def graphql_schema():
     return graphql_handler.get_sdl()
 
 
-# ── MCP endpoint ──────────────────────────────────────────────────────
+# ── MCP endpoint (entity-level CRUD) ─────────────────────────────────
 
 app.mount("/mcp", mcp_app)
+
+
+# ── UseCase MCP endpoint (DTO-level business methods) ────────────────
+
+from src.service.story import StoryService  # noqa: E402
+
+use_case_mcp = create_use_case_mcp_server(
+    apps=[
+        UseCaseAppConfig(
+            name="story_demo",
+            services=[StoryService],
+            description="Story demo with Core API patterns",
+        ),
+    ],
+    name="Story UseCase MCP",
+)
+use_case_mcp_app = use_case_mcp.http_app(path="/")
+
+app.mount("/mcp-usecase", use_case_mcp_app)
+
+
+# ── Voyager visualization ────────────────────────────────────────────
+
+from src.models import er  # noqa: E402
+
+voyager_app = create_use_case_voyager(
+    services=[StoryService],
+    er_manager=er,
+    name="Task Management Demo",
+)
+
+app.mount("/voyager", voyager_app)
