@@ -1279,7 +1279,7 @@ requires-dist = [
     { name = "aiosqlite", specifier = ">=0.22.1" },
     { name = "fastmcp", specifier = ">=3.2.4" },
     { name = "sqlmodel", specifier = ">=0.0.38" },
-    { name = "sqlmodel-nexus", specifier = "==1.5.0" },
+    { name = "sqlmodel-nexus", specifier = "==1.6.0" },
     { name = "uvicorn", specifier = ">=0.46.0" },
 ]
 
@@ -1299,7 +1299,7 @@ wheels = [
 
 [[package]]
 name = "sqlmodel-nexus"
-version = "1.5.0"
+version = "1.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiodataloader" },
@@ -1310,9 +1310,9 @@ dependencies = [
     { name = "sqlmodel" },
     { name = "uvicorn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/2b/a3/a1fbbe3aa12043ff171fa8b6f059d4c7dd91ac540a31f2d7a15be86e63d0/sqlmodel_nexus-1.5.0.tar.gz", hash = "sha256:0981fb6de182fc324c6a74046ea4dbbaf36809a089ca837bcf7d638201e78746", size = 893796, upload-time = "2026-05-09T08:49:43.724Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2f/f8/d2616d67d72aedda1bf52a733c6c094ac77f9191e08d3e0757b65c2bb667/sqlmodel_nexus-1.6.0.tar.gz", hash = "sha256:7859c26ce4f2a22dc18ad39f9f69e8e14e012ae334af469410111c89a3a47f8f", size = 894755, upload-time = "2026-05-09T11:57:49.36Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/33/d3/4dedc3f0ae9963b9b4c4692c34fe7c67029ef2c9b45b585bd90eca314e89/sqlmodel_nexus-1.5.0-py3-none-any.whl", hash = "sha256:58938bcfbb0102d8bb32ff22819965be39e71ad8f59fe1bbbda63de177d31545", size = 664903, upload-time = "2026-05-09T08:49:42.168Z" },
+    { url = "https://files.pythonhosted.org/packages/76/5c/0bc833ac80d890fb72583b4782871475233dafffec7c2089b52bab979284/sqlmodel_nexus-1.6.0-py3-none-any.whl", hash = "sha256:4dd80e623d0c46f392f983d3bb2a9addcec1a85033f644c8074d269ed12fd994", size = 665578, upload-time = "2026-05-09T11:57:46.93Z" },
 ]
 
 [[package]]
